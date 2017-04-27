@@ -1,31 +1,8 @@
 # 1.注意
- rbd-nbd 二进制必须替换为有锁增强的版本(do_map 自带加锁)
 
- patch:
-
-```c++
-// rbd-nbd.cc
-static int do_map()
-{
-   ....
-  read_only = snapname.empty() ? 0 : 1;
-  r = ioctl(nbd, BLKROSET, (unsigned long) &read_only);
-  if (r < 0) {
-    r = -errno;
-    goto close_nbd;
-  }
-   r = ioctl
-   .....
-//Peng add exclusive lock during map
-   r = image.lock_exclusive("db");
-   if (r < 0) {
-     cerr << " rbd-nbd: peng image.exclusive_lock fail " << std::endl;
-     dout(0) <<" rbd-nbd terminating due to peng image.exclusive_lock fail "<<dendl;
-     goto close_nbd;
-   }
-   .....
-} 
-```
+本plugin和jewel(10.2.2)一起测试过，需要apply 下面的patch:
+ 
+`./ceph-patch/rbd-nbd-ceph-10.2.2.patch`
 
 # 2. 编译rpm包
 
