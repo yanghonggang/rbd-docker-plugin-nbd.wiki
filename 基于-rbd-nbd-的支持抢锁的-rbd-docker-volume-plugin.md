@@ -4,6 +4,29 @@
  
 `./ceph-patch/rbd-nbd-ceph-10.2.2.patch`
 
+另外，对 docker 版本的要求
+
+```shell
+# docker version
+Client:
+ Version:         1.12.6
+ API version:     1.24
+ Package version: docker-common-1.12.6-16.el7.centos.x86_64
+ Go version:      go1.7.4
+ Git commit:      3a094bd/1.12.6
+ Built:           Fri Apr 14 13:46:13 2017
+ OS/Arch:         linux/amd64
+
+Server:
+ Version:         1.12.6
+ API version:     1.24
+ Package version: docker-common-1.12.6-16.el7.centos.x86_64
+ Go version:      go1.7.4
+ Git commit:      3a094bd/1.12.6
+ Built:           Fri Apr 14 13:46:13 2017
+ OS/Arch:         linux/amd64
+```
+
 # 2. 编译rpm包
 
 ```shell
