@@ -1,6 +1,8 @@
 # 1.注意
 
-本plugin和jewel(10.2.2)一起测试过，需要apply 下面的patch:
+**本plugin的master分支和 Luminous 一起配合，不需要下面的patch。**
+
+本plugin的old-volume-helpers分支和jewel(10.2.2)一起测试过，需要apply 下面的patch:
  
 `./ceph-patch/rbd-nbd-ceph-10.2.2.patch`
 
