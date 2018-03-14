@@ -100,3 +100,11 @@ Usage of rbd-docker-plugin:
  -version
     Print version
 ```
+# 6. --volume-driver 解释
+
+1. --volume-driver 影响所有 docker run/create 命令行中的 volume 也 影 响 image 的 Dockerfile 的 VOLUME指定的目录/卷
+    简而言之，该参数是全局有效的。用于用户想用自己的volume-plugin完全 替 代docker 的默认 local driver的场景。
+2. 如果想单独指定卷的driver有两种方法：
+    - 命令行上依旧使用 --volume-driver rbd，但是Dockerfile中不能指定任 何VOLUME 命令
+    -  docker run -v $(docker volume create --driver=rbd):/some/path <my-image>
+       这里的 --driver限定范围是一个卷，不是全局有效的。 
